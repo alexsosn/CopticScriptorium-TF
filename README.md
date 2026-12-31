@@ -1,5 +1,7 @@
 # CopticScriptorium-TF
 
+[![Zenodo DOI for v0.1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25842675.svg)](https://doi.org/10.5281/zenodo.25842675)
+
 CopticScriptorium-TF converts supported local Coptic Scriptorium TT sources into ordinary native [Text-Fabric](https://annotation.github.io/text-fabric/tf/index.html).
 
 The converter preserves physical source documents, word slots, linguistic/grouping structure, layout boundaries, entities, English and Arabic translations, document relations, source metadata, and provenance. Where a record's CoNLL-U export validates and aligns with TT, words also carry a separately named supplemental UD layer (`ud_*` features and a `ud_head` edge); TT values are never overwritten. Structural relationships are native TF node/edge features; generated semantic features do not hide JSON/XML containers.
