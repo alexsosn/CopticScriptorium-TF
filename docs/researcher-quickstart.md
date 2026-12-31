@@ -119,10 +119,11 @@ provenance.
 ## 5. Optional: acquire the entire pinned source through Agora
 
 If you do not have a local TT tree, Agora's registered materializer can
-acquire a Git snapshot automatically. **The currently registered immutable
-plugin still uses the previous Coptic source revision**, not the v6.3.1 pin
-used in the direct conversion above. The v6.3.1 registration/Context-Fabric
-upgrade is tracked in [Agora #310](https://github.com/alexsosn/Agora/issues/310).
+acquire a Git snapshot automatically. [Agora #310](https://github.com/alexsosn/Agora/issues/310)
+upgraded the previous registration to v6.3.1. The
+[full run](https://github.com/alexsosn/Agora/actions/runs/47107423072)
+confirmed 2,394,354 words in native TF and in fresh and cached MCP queries.
+
 Check the actual installed plugin manifest and output's `upstream_commit`
 before assuming compatibility with current source-qualified Greek modules.
 Run these commands from an **Agora** checkout with its supported sandbox:

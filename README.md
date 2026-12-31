@@ -8,7 +8,7 @@ The complete pinned Coptic Scriptorium source tree has been converted and cleanl
 
 ## Install and convert
 
-Python 3.12 is required. From a checkout of this repository:
+Python 3.12 or later is required. The installed wheel was also tested on Python 3.14. From a checkout of this repository:
 
 ```bash
 python -m pip install .
@@ -73,7 +73,7 @@ from tf.fabric import Fabric
 api = Fabric(locations=["/path/to/output-tf"], silent="deep").load(
     "norm lemma pos func source_record_id scholarly_id corpus dataset "
     "entity_class identity own_text "
-    "dependency_head entity_head same_scholarly documented_overlap witness",
+    "dependency_head entity_head",
     silent="deep",
 )
 if not api:
@@ -128,7 +128,10 @@ english = [api.T.text(n) for n in api.F.otype.s("translation")]
 arabic = [api.T.text(n) for n in api.F.otype.s("arabic_translation")]
 ```
 
-Document-level relations remain explicit rather than collapsing records:
+Document relations are optional. For the following example, add
+`same_scholarly documented_overlap witness` to the feature list above
+only if all three corresponding `.tf` files exist. On subsets, load and
+query only the relations present in your output.
 
 ```python
 same_identity_records = tuple(api.E.same_scholarly.f(document))
@@ -157,7 +160,7 @@ For edition-pinned **Coptic OT ↔ LXX verse reference candidates** (not Greek/C
 
 The sole slot type is `word`. The corpus has one canonical word-slot sequence; original SGML-like source annotation wrappers never manufacture extra lexical slots. Non-slot structural and textual node types include `document`, `sentence`, `orig_group`, `norm_group`, `orig`, `page`, `column`, `line`, `verse_n_marker`, `vid_n_marker`, `verse_vid_marker`, `entity`, `translation`, `arabic_translation`. The original `lang`, `sbl_greek` and `sbl_apparatus` layers are also native annotation nodes, not overwritten canonical word features.
 
-Word features include `source_record_id`, `source_word_ordinal`, `source_id`, `norm`, `lemma`, `pos`, `func`, `source_text`, `scholarly_id`, `corpus`, `dataset`, `source_path`, `source_sha256`, `packaging`. Entity nodes carry `entity_class` and `identity`; native translation nodes retain their own English or Arabic `own_text`. Document metadata is available as scalar `meta_*` features, with deterministic suffixes for repeated upstream attributes. Source annotations have their own `value`, original ordinals and boundaries; `render_mode` distinguishes whole-word spans from position-only anchors.
+Word features include `source_record_id`, `source_word_ordinal`, `source_id`, `norm`, `lemma`, `pos`, `func`, `source_text`. Document features include `scholarly_id`, `corpus`, `dataset`, `source_path`, `source_sha256`, `packaging`. Entity nodes carry `entity_class` and `identity`; native translation nodes retain their own English or Arabic `own_text`. Document metadata is available as scalar `meta_*` features, with deterministic suffixes for repeated upstream attributes. Source annotations have their own `value`, original ordinals and boundaries; `render_mode` distinguishes whole-word spans from position-only anchors.
 
 Native edges include `parent`, `direct_word`, `dependency_head`, `ud_head`, `entity_head`, `same_scholarly`, `documented_overlap`, `witness`, together with valued relation/provenance features. Validated CoNLL-U adds a separately named UD word layer: `ud_lemma`, `ud_upos`, `ud_xpos`, `ud_deprel`, `ud_head_ordinal`, individual `ud_feat_<key>` and `ud_misc_<key>` features (for example `ud_feat_pron_type` and `ud_feat_number_psor`). Document-level supplement provenance includes `conllu_status`, `conllu_source_path` and `conllu_source_sha256`. `dependency_head` remains TT-only; validated CoNLL-U head relations, including heads missing from TT, use native `ud_head` edges. No TT morphology, syntax or word slots are overwritten.
 
@@ -277,15 +280,13 @@ records; the [source migration audit](https://github.com/alexsosn/CopticScriptor
 verified **20,011 original word literals unchanged** through clean-wheel TF
 conversion and reload.
 
-**Agora's externally registered plugin is independently pinned and has not yet
-been upgraded.** Its canonical registry currently resolves an older immutable
-Coptic materializer whose upstream Git source is
-`CopticScriptorium/corpora@3ac067f1709a0012daf39ea8da2fac79980176a5`.
-The historical source inventory measured **565 TT Git blobs** and
-**220,289,125 bytes** on that earlier revision. The coordinated registered
-v6.3.1 update and complete Context-Fabric check are tracked in
-[Agora #310](https://github.com/alexsosn/Agora/issues/310). Do not present
-older registered output as v6.3.1 without checking its provenance.
+[Agora #310](https://github.com/alexsosn/Agora/issues/310) registered v6.3.1
+through [PR #313](https://github.com/alexsosn/Agora/pull/313). The
+[full integration run](https://github.com/alexsosn/Agora/actions/runs/47107423072)
+used producer `fa8222549031cb7c42cb7317522d01d0f83d3ed8` and 2,628 records.
+Native TF and both fresh and cached MCP queries counted 2,394,354 words,
+including 71,698 with POS `APST`. Older MCP installations can truncate
+counts at 10,000. Verify large counts against native TF before reporting them.
 
 **Full registered integration acceptance passed for the earlier source pin.** Merged
 [Agora PR #215](https://github.com/alexsosn/Agora/pull/215)
@@ -296,7 +297,7 @@ and an actual Context-Fabric import/prepare/load/query/unload/remove lifecycle.
 It is a technical, edition-pinned regression — not scholarly certification or
 permission to redistribute the Coptic corpus.
 
-For acquisition from the **currently registered older** Agora plugin, omit the
+For acquisition from the registered Agora plugin, omit the
 local source override. Verify the registered manifest's requested source Git
 commit before interpreting or combining it with v6.3.1 TF modules:
 
